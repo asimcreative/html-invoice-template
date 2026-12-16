@@ -2,6 +2,8 @@
 
 A clean, printable invoice in **plain HTML and CSS**, for freelancers and agencies. Fill it from a JSON file and a small zero-dependency script calculates line totals, discount, tax, amount paid and balance due **exactly**, using integer minor units. Then print it or save it as a PDF from any modern browser.
 
+**Live demo:** [PKR invoice (A4)](https://asimcreative.github.io/html-invoice-template/) · [USD agency invoice (Letter, 3 pages)](https://asimcreative.github.io/html-invoice-template/examples/usd-agency.html)
+
 - **A4 and US Letter**, switchable from the toolbar or the JSON.
 - **Print-ready:** proper page margins, the item table header repeats on every page, rows never split across pages, and the toolbar is hidden when printing.
 - **Exact money maths:** every amount is converted to integer minor units (paisa, cents) and calculated with `BigInt`, so `0.1 + 0.2` is `0.30` and `1.005` rounds to `1.01`.
