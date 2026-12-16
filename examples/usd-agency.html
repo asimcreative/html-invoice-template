@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice</title>
+  <meta name="description" content="Example: US Letter agency invoice in USD (en-US) with a long item table that spans pages.">
+  <link rel="stylesheet" href="../src/invoice.css">
+  <!-- Variant: colored header band, serif headings, Letter paper, USD. -->
+  <style>
+    :root {
+      --inv-accent: #4338ca;
+      --inv-surface: #f5f5ff;
+    }
+    .inv-sheet--band .inv-header {
+      margin: calc(var(--inv-sheet-padding) * -1) calc(var(--inv-sheet-padding) * -1) 0;
+      padding: 12mm var(--inv-sheet-padding) 10mm;
+      border-bottom: 0;
+      background: var(--inv-accent);
+      color: var(--inv-accent-contrast);
+    }
+    .inv-sheet--band .inv-brand__name,
+    .inv-sheet--band .inv-muted,
+    .inv-sheet--band .inv-meta dt {
+      color: inherit;
+    }
+    .inv-sheet--band .inv-muted,
+    .inv-sheet--band .inv-meta dt {
+      opacity: 0.85;
+    }
+    .inv-sheet--band .inv-title h1,
+    .inv-sheet--band .inv-brand__name {
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 0.02em;
+    }
+    @media screen and (max-width: 860px) {
+      .inv-sheet--band .inv-header {
+        margin: -20px -20px 0;
+        padding: 20px;
+      }
+    }
+    @media print {
+      /* In print the page margin replaces the sheet padding. */
+      .inv-sheet--band .inv-header {
+        margin: 0;
+        padding: 8mm 8mm 7mm;
+        border-radius: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="inv-toolbar no-print" role="toolbar" aria-label="Invoice tools">
+    <label>
+      Paper
+      <select data-paper-select>
+        <option value="A4">A4</option>
+        <option value="Letter">Letter</option>
+      </select>
+    </label>
+    <button type="button" data-print>Print / Save as PDF</button>
+    <span class="inv-toolbar__hint">To save a PDF, choose "Save as PDF" as the printer.</span>
+  </div>
+
+  <p class="inv-status no-print" data-status role="status">
+    Loading invoice&hellip; If this message stays, serve the folder over HTTP (run <code>npm start</code>)
+    instead of opening the file directly: browsers block ES modules and <code>fetch()</code> on <code>file://</code>.
+  </p>
+
+  <main class="inv-sheet inv-sheet--band" data-invoice hidden>
+    <header class="inv-header">
+      <div class="inv-brand">
+        <img class="inv-brand__logo" data-logo alt="" hidden>
+        <p class="inv-brand__name" data-field="from.name"></p>
+        <div class="inv-lines inv-muted" data-lines="from.addressLines"></div>
+        <p class="inv-brand__meta inv-muted" data-optional="from.taxId"><span data-field="from.taxId"></span></p>
+        <p class="inv-brand__meta inv-muted" data-optional="from.website"><span data-field="from.website"></span></p>
+      </div>
+
+      <div class="inv-title">
+        <h1 data-field="invoice.title">Invoice</h1>
+        <dl class="inv-meta">
+          <dt>Invoice no.</dt>
+          <dd data-field="invoice.number"></dd>
+          <dt>Issue date</dt>
+          <dd data-field="invoice.issueDate" data-format="date"></dd>
+          <dt data-optional="invoice.dueDate">Due date</dt>
+          <dd data-optional="invoice.dueDate" data-field="invoice.dueDate" data-format="date"></dd>
+          <dt data-optional="invoice.reference">Reference</dt>
+          <dd data-optional="invoice.reference" data-field="invoice.reference"></dd>
+        </dl>
+      </div>
+    </header>
+
+    <section class="inv-parties" aria-label="Billing details">
+      <div class="inv-party">
+        <h2 class="inv-label">Bill to</h2>
+        <p class="inv-party__name" data-field="billTo.name"></p>
+        <p data-optional="billTo.attention">Attn: <span data-field="billTo.attention"></span></p>
+        <div class="inv-lines" data-lines="billTo.addressLines"></div>
+        <p class="inv-muted" data-optional="billTo.taxId"><span data-field="billTo.taxId"></span></p>
+      </div>
+      <div class="inv-party inv-payment" data-optional="payment">
+        <h2 class="inv-label" data-field="payment.title">Payment details</h2>
+        <div class="inv-lines" data-lines="payment.lines"></div>
+      </div>
+    </section>
+
+    <div class="inv-items-wrap">
+      <table class="inv-items">
+        <thead>
+          <tr>
+            <th scope="col" class="is-index">#</th>
+            <th scope="col">Description</th>
+            <th scope="col" class="is-num">Qty</th>
+            <th scope="col" class="is-num">Unit price</th>
+            <th scope="col" class="is-num">Amount</th>
+          </tr>
+        </thead>
+        <tbody data-items></tbody>
+      </table>
+    </div>
+
+    <template data-item-template>
+      <tr>
+        <td class="is-index" data-item="index"></td>
+        <td>
+          <span class="inv-item__description" data-item="description"></span>
+          <span class="inv-item__details" data-item="details"></span>
+        </td>
+        <td class="is-num">
+          <span data-item="quantity"></span>
+          <span class="inv-item__unit" data-item="unit"></span>
+        </td>
+        <td class="is-num" data-item="unitPrice"></td>
+        <td class="is-num" data-item="lineTotal"></td>
+      </tr>
+    </template>
+
+    <section class="inv-summary" aria-label="Summary">
+      <div>
+        <div class="inv-words">
+          <h2 class="inv-label">Amount in words</h2>
+          <span class="inv-words__line" data-field="amountInWords"></span>
+        </div>
+      </div>
+
+      <table class="inv-totals">
+        <tbody>
+          <tr>
+            <th scope="row">Subtotal</th>
+            <td data-total="subtotal"></td>
+          </tr>
+          <tr data-row="discount">
+            <th scope="row" data-discount-label>Discount</th>
+            <td data-total="discount"></td>
+          </tr>
+        </tbody>
+        <tbody data-taxes></tbody>
+        <tbody>
+          <tr class="is-total">
+            <th scope="row">Total</th>
+            <td data-total="total"></td>
+          </tr>
+          <tr data-row="paid">
+            <th scope="row">Amount paid</th>
+            <td data-total="paid"></td>
+          </tr>
+          <tr class="is-balance" data-row="balanceDue">
+            <th scope="row">Balance due</th>
+            <td data-total="balanceDue"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <template data-tax-template>
+        <tr>
+          <th scope="row" data-tax="label"></th>
+          <td data-tax="amount"></td>
+        </tr>
+      </template>
+    </section>
+
+    <footer class="inv-footer">
+      <div data-optional="notes">
+        <h2 class="inv-label">Notes</h2>
+        <p data-field="notes"></p>
+      </div>
+      <div data-optional="terms">
+        <h2 class="inv-label">Terms</h2>
+        <p data-field="terms"></p>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { mount } from '../src/invoice.js';
+
+    mount({ dataUrl: 'usd-invoice.json' }).catch((error) => console.error(error));
+  </script>
+</body>
+</html>

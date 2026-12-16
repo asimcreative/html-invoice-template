@@ -1,0 +1,219 @@
+{
+  "locale": "en-US",
+  "currency": "USD",
+  "paper": "Letter",
+  "brand": {
+    "accent": "#4338ca"
+  },
+  "invoice": {
+    "title": "Invoice",
+    "number": "NW-1087",
+    "issueDate": "2026-12-16",
+    "dueDate": "2027-01-15",
+    "reference": "Website redesign, phase 1"
+  },
+  "from": {
+    "name": "Lantern Lane Digital",
+    "addressLines": [
+      "220 Example Avenue, Suite 5",
+      "Austin, TX 78701, USA"
+    ],
+    "taxId": "EIN 00-0000000",
+    "website": "www.example.com"
+  },
+  "billTo": {
+    "name": "Cedar & Pine Outfitters LLC",
+    "attention": "Finance Team",
+    "addressLines": [
+      "48 Sample Street",
+      "Portland, OR 97205, USA"
+    ]
+  },
+  "items": [
+    {
+      "description": "Discovery workshop",
+      "details": "Goals, audience and success metrics",
+      "quantity": 4,
+      "unit": "hours",
+      "unitPrice": "120.00"
+    },
+    {
+      "description": "Competitor and UX audit",
+      "quantity": 6,
+      "unit": "hours",
+      "unitPrice": "95.00"
+    },
+    {
+      "description": "Information architecture",
+      "details": "Sitemap and navigation model",
+      "quantity": 5,
+      "unit": "hours",
+      "unitPrice": "95.00"
+    },
+    {
+      "description": "Wireframes: home page",
+      "quantity": 6.5,
+      "unit": "hours",
+      "unitPrice": "95.00"
+    },
+    {
+      "description": "Wireframes: product listing",
+      "quantity": 4,
+      "unit": "hours",
+      "unitPrice": "95.00"
+    },
+    {
+      "description": "Wireframes: product detail",
+      "quantity": 4.5,
+      "unit": "hours",
+      "unitPrice": "95.00"
+    },
+    {
+      "description": "Wireframes: cart and checkout flow",
+      "quantity": 3,
+      "unit": "hours",
+      "unitPrice": "95.00"
+    },
+    {
+      "description": "Visual design system",
+      "details": "Colors, type scale, components",
+      "quantity": 12,
+      "unit": "hours",
+      "unitPrice": "110.00"
+    },
+    {
+      "description": "High-fidelity design: desktop",
+      "quantity": 16,
+      "unit": "hours",
+      "unitPrice": "110.00"
+    },
+    {
+      "description": "High-fidelity design: mobile",
+      "quantity": 10,
+      "unit": "hours",
+      "unitPrice": "110.00"
+    },
+    {
+      "description": "Design review session",
+      "details": "Two rounds of feedback",
+      "quantity": 3,
+      "unit": "hours",
+      "unitPrice": "120.00"
+    },
+    {
+      "description": "Theme development: header and navigation",
+      "quantity": 8,
+      "unit": "hours",
+      "unitPrice": "105.00"
+    },
+    {
+      "description": "Theme development: home page sections",
+      "quantity": 14,
+      "unit": "hours",
+      "unitPrice": "105.00"
+    },
+    {
+      "description": "Theme development: collection page and filters",
+      "quantity": 10,
+      "unit": "hours",
+      "unitPrice": "105.00"
+    },
+    {
+      "description": "Theme development: product page",
+      "details": "Variant picker, media gallery, size chart",
+      "quantity": 12,
+      "unit": "hours",
+      "unitPrice": "105.00"
+    },
+    {
+      "description": "Theme development: cart drawer",
+      "quantity": 6,
+      "unit": "hours",
+      "unitPrice": "105.00"
+    },
+    {
+      "description": "Accessibility pass",
+      "details": "Keyboard, contrast and screen reader checks",
+      "quantity": 5,
+      "unit": "hours",
+      "unitPrice": "105.00"
+    },
+    {
+      "description": "Performance tuning",
+      "details": "Image sizes, lazy loading, script audit",
+      "quantity": 4.25,
+      "unit": "hours",
+      "unitPrice": "105.00"
+    },
+    {
+      "description": "Analytics and pixel setup",
+      "quantity": 2.5,
+      "unit": "hours",
+      "unitPrice": "95.00"
+    },
+    {
+      "description": "Content migration",
+      "details": "Products, collections and pages",
+      "quantity": 9,
+      "unit": "hours",
+      "unitPrice": "75.00"
+    },
+    {
+      "description": "Redirect map",
+      "details": "301 redirects from the old store",
+      "quantity": 2,
+      "unit": "hours",
+      "unitPrice": "75.00"
+    },
+    {
+      "description": "QA on real devices",
+      "details": "iOS, Android, desktop browsers",
+      "quantity": 6,
+      "unit": "hours",
+      "unitPrice": "85.00"
+    },
+    {
+      "description": "Launch support",
+      "quantity": 3,
+      "unit": "hours",
+      "unitPrice": "120.00"
+    },
+    {
+      "description": "Team training session",
+      "details": "Recorded walkthrough of the theme editor",
+      "quantity": 2,
+      "unit": "hours",
+      "unitPrice": "120.00"
+    },
+    {
+      "description": "Stock photography license",
+      "details": "Five images, standard license",
+      "quantity": 5,
+      "unit": "images",
+      "unitPrice": "19.99"
+    },
+    {
+      "description": "Project management",
+      "quantity": 10,
+      "unit": "hours",
+      "unitPrice": "85.00"
+    }
+  ],
+  "discount": {
+    "label": "Agreed project discount",
+    "type": "amount",
+    "value": "500.00"
+  },
+  "taxes": [],
+  "paid": "3000.00",
+  "payment": {
+    "title": "How to pay",
+    "lines": [
+      "ACH / wire: Example Bank, routing 000000000, account 0000000000",
+      "Please include the invoice number as the payment reference."
+    ]
+  },
+  "notes": "Thank you for choosing us for your redesign. A deposit of $3,000.00 was received on December 1, 2026.",
+  "terms": "Net 30. A late fee of 1.5% per month may apply to overdue balances.",
+  "amountInWords": ""
+}
