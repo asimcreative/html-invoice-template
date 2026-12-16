@@ -1,0 +1,30 @@
+{
+  "name": "html-invoice-template",
+  "version": "1.0.0",
+  "description": "Clean, printable A4 and Letter invoice template in plain HTML and CSS, filled from JSON with exact money maths (integer minor units) and Intl currency formatting.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test"
+  },
+  "keywords": [
+    "invoice",
+    "invoice-template",
+    "html",
+    "css",
+    "print",
+    "pdf",
+    "freelancer",
+    "intl"
+  ],
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimcreative/html-invoice-template.git"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
