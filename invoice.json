@@ -1,0 +1,87 @@
+{
+  "locale": "en-PK",
+  "currency": "PKR",
+  "fractionDigits": 2,
+  "paper": "A4",
+  "brand": {
+    "accent": "#0f766e"
+  },
+  "invoice": {
+    "title": "Invoice",
+    "number": "INV-2026-0042",
+    "issueDate": "2026-12-16",
+    "dueDate": "2026-12-30",
+    "reference": "PO-7781"
+  },
+  "from": {
+    "name": "Saffron Pixel Studio",
+    "addressLines": ["Office 4, Block 7, Clifton", "Karachi 75600, Pakistan"],
+    "taxId": "NTN 0000000-0",
+    "website": "www.example.com"
+  },
+  "billTo": {
+    "name": "Harbor & Hill Traders (Pvt) Ltd",
+    "attention": "Accounts Department",
+    "addressLines": ["Plot 21, Shahrah-e-Faisal", "Karachi, Pakistan"],
+    "taxId": "NTN 1111111-1"
+  },
+  "items": [
+    {
+      "description": "Shopify store setup and theme customisation",
+      "details": "Online Store 2.0 theme, navigation, collections, policies",
+      "quantity": 1,
+      "unit": "project",
+      "unitPrice": "150000"
+    },
+    {
+      "description": "Product upload and optimisation",
+      "details": "Titles, descriptions, images, variants and SEO fields",
+      "quantity": 120,
+      "unit": "products",
+      "unitPrice": "350"
+    },
+    {
+      "description": "Custom Laravel order dashboard",
+      "details": "COD order confirmation, courier booking and reports",
+      "quantity": 40,
+      "unit": "hours",
+      "unitPrice": "4500"
+    },
+    {
+      "description": "Maintenance retainer",
+      "details": "December 2026 and January 2027",
+      "quantity": 2,
+      "unit": "months",
+      "unitPrice": "25000"
+    },
+    {
+      "description": "Domain and SSL configuration",
+      "quantity": 1,
+      "unit": "service",
+      "unitPrice": "7499.50"
+    }
+  ],
+  "discount": {
+    "label": "Returning client discount",
+    "type": "percent",
+    "value": 5
+  },
+  "taxes": [
+    {
+      "label": "Sales tax on services",
+      "rate": 13
+    }
+  ],
+  "paid": "200000",
+  "payment": {
+    "title": "Payment details",
+    "lines": [
+      "Bank: Example Bank Limited",
+      "Account title: Saffron Pixel Studio",
+      "IBAN: PK00 XXXX 0000 0000 0000 0000"
+    ]
+  },
+  "notes": "Thank you for your business. An advance of Rs 200,000 was received on 1 December 2026.",
+  "terms": "Payment due within 14 days of the invoice date. Please quote the invoice number with your payment.",
+  "amountInWords": ""
+}
