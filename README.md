@@ -1,5 +1,7 @@
 # HTML Invoice Template
 
+[![CI](https://github.com/asimcreative/html-invoice-template/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/html-invoice-template/actions/workflows/ci.yml)
+
 A clean, printable invoice in **plain HTML and CSS**, for freelancers and agencies. Fill it from a JSON file and a small zero-dependency script calculates line totals, discount, tax, amount paid and balance due **exactly**, using integer minor units. Then print it or save it as a PDF from any modern browser.
 
 **Live demo:** [PKR invoice (A4)](https://asimcreative.github.io/html-invoice-template/) · [USD agency invoice (Letter, 3 pages)](https://asimcreative.github.io/html-invoice-template/examples/usd-agency.html)
