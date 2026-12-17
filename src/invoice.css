@@ -149,6 +149,94 @@ body {
   }
 }
 
+/* ---------- Demo page layout (screen only) ----------
+ * The demo pages put the sheet and an "About this template" panel side by side
+ * on wide screens, so the page uses the full width. Delete .inv-about from your
+ * own invoice; the sheet then simply centres itself.
+ */
+
+.inv-layout {
+  padding-inline: clamp(12px, 3vw, 48px);
+}
+
+.inv-about {
+  margin: 24px 0;
+  padding: clamp(20px, 2.5vw, 32px);
+  border: 1px solid var(--inv-border);
+  border-radius: var(--inv-radius);
+  background: #ffffff;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.inv-about h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.inv-about h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.inv-about p {
+  margin: 0 0 14px;
+}
+
+.inv-about a {
+  color: var(--inv-accent);
+}
+
+.inv-about code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--inv-surface);
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+.inv-about__faq {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 18px 28px;
+  margin-top: 18px;
+}
+
+.inv-about__faq p {
+  margin: 0;
+  color: var(--inv-muted);
+}
+
+@media screen and (min-width: 1280px) {
+  .inv-layout {
+    display: grid;
+    grid-template-columns: var(--inv-sheet-width) minmax(0, 1fr);
+    gap: clamp(24px, 3vw, 48px);
+    align-items: start;
+  }
+  .inv-layout > .inv-sheet {
+    margin: 24px 0;
+  }
+  .inv-layout > .inv-about {
+    position: sticky;
+    top: 84px;
+  }
+  .inv-layout > .inv-status {
+    grid-column: 1;
+    margin: 24px 0;
+  }
+}
+
+@media screen and (max-width: 860px) {
+  .inv-layout {
+    padding-inline: 0;
+  }
+  .inv-about {
+    margin: 12px;
+  }
+}
+
 /* ---------- Header ---------- */
 
 .inv-header {
@@ -422,8 +510,14 @@ body {
 
   .no-print,
   .inv-toolbar,
-  .inv-status {
+  .inv-status,
+  .inv-about {
     display: none !important;
+  }
+
+  .inv-layout {
+    display: block;
+    padding: 0;
   }
 
   /* Page margins come from @page, so the sheet itself has none. */

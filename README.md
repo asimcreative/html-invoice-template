@@ -1,10 +1,14 @@
-# HTML Invoice Template
+# HTML Invoice Template: free printable invoice in HTML and CSS (A4, Letter, PDF)
+
+HTML Invoice Template is a free, open-source printable invoice in **plain HTML and CSS** for freelancers and agencies that fills itself from a JSON file and calculates line totals, discount, tax, amount paid and balance due **exactly**, using integer minor units. Print it or save it as a PDF from any modern browser. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
+
+**Live demo:** [PKR invoice (A4)](https://asimcreative.github.io/html-invoice-template/) · [USD agency invoice (Letter, 3 pages)](https://asimcreative.github.io/html-invoice-template/examples/usd-agency.html) · **Run locally:** `git clone https://github.com/asimcreative/html-invoice-template.git && cd html-invoice-template && npm start`
 
 [![CI](https://github.com/asimcreative/html-invoice-template/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/html-invoice-template/actions/workflows/ci.yml)
 
-A clean, printable invoice in **plain HTML and CSS**, for freelancers and agencies. Fill it from a JSON file and a small zero-dependency script calculates line totals, discount, tax, amount paid and balance due **exactly**, using integer minor units. Then print it or save it as a PDF from any modern browser.
+![HTML invoice template demo: a PKR invoice on an A4 sheet with line items, sales tax and balance due, next to the About this template panel](docs/screenshot.png)
 
-**Live demo:** [PKR invoice (A4)](https://asimcreative.github.io/html-invoice-template/) · [USD agency invoice (Letter, 3 pages)](https://asimcreative.github.io/html-invoice-template/examples/usd-agency.html)
+## Features
 
 - **A4 and US Letter**, switchable from the toolbar or the JSON.
 - **Print-ready:** proper page margins, the item table header repeats on every page, rows never split across pages, and the toolbar is hidden when printing.
@@ -46,6 +50,7 @@ scripts/
 1. Copy `invoice.json` and edit your details, the client and the line items.
 2. Point the page at your file: `mount({ dataUrl: 'my-invoice.json' })` at the bottom of `index.html`.
 3. Optionally edit the HTML. The script only fills elements that have `data-*` hooks, so you can move, remove or restyle anything else.
+4. Delete the demo-only `<aside class="inv-about">` panel (the "About this template" text and FAQ next to the sheet). The sheet then centres itself on screen.
 
 ### JSON reference
 
@@ -184,10 +189,38 @@ npm test
 
 The tests use Node's built-in `node:test` runner (Node 18+). They cover decimal parsing, rounding edge cases (`1.005`, `2.675`, `0.1 + 0.2`), line totals with decimal quantities, discounts, multiple taxes, amount paid, validation errors, PKR and USD formatting, and the totals of both bundled examples.
 
+## FAQ
+
+### Is this HTML invoice template free?
+
+Yes. It is open source under the [MIT licence](LICENSE), so you can use it for your own invoices and for client projects at no cost.
+
+### How do I save the invoice as a PDF?
+
+Click **Print / Save as PDF**, or press <kbd>Ctrl</kbd>+<kbd>P</kbd> (<kbd>Cmd</kbd>+<kbd>P</kbd> on a Mac), and choose **Save as PDF** as the printer. Turn off headers and footers and keep the scale at 100%; see [Printing and saving as PDF](#printing-and-saving-as-pdf).
+
+### Can I use it for A4 and US Letter paper?
+
+Yes. Pick A4 or Letter in the toolbar or set `"paper"` in the JSON. The sheet on screen and the printed page size both change.
+
+### Which currencies does it support?
+
+Any ISO 4217 currency through `Intl.NumberFormat`, for example PKR with `en-PK` or USD with `en-US`. Amounts are calculated in integer minor units, so totals have no floating point errors.
+
+### Why does opening index.html from my disk show an error?
+
+Browsers block ES modules and `fetch()` on `file://` URLs. Serve the folder over HTTP instead, for example with `npm start` or `python -m http.server 8080`.
+
+### Does it write the amount in words?
+
+No. The "Amount in words" line is left blank on purpose because the rules differ by language and currency (lakh and crore, or million and billion). Write it by hand or set `amountInWords` in the JSON.
+
 ## Browser support
 
 Current Chrome, Edge, Firefox and Safari. Uses ES modules, `BigInt`, `<template>`, CSS custom properties and `Intl.NumberFormat`.
 
 ## License
 
-[MIT](LICENSE) © 2026 Muhammad Asim Saleem. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
+[MIT](LICENSE) © 2026 Muhammad Asim Saleem.
+
+Built by [Asim Saleem](https://www.asimsaleem.dev).
