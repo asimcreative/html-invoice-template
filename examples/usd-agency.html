@@ -3,8 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Invoice</title>
-  <meta name="description" content="Example: US Letter agency invoice in USD (en-US) with a long item table that spans pages.">
+  <title>USD Agency Invoice Example: HTML Invoice Template (Letter)</title>
+  <meta name="description" content="Example US Letter agency invoice in USD from the free HTML Invoice Template: colored header band and a long item table that spans three pages.">
+  <link rel="canonical" href="https://asimcreative.github.io/html-invoice-template/examples/usd-agency.html">
+  <meta name="author" content="Muhammad Asim Saleem">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HTML Invoice Template">
+  <meta property="og:title" content="USD Agency Invoice Example: HTML Invoice Template (Letter)">
+  <meta property="og:description" content="Example US Letter agency invoice in USD with a colored header band and a long item table that spans three pages.">
+  <meta property="og:url" content="https://asimcreative.github.io/html-invoice-template/examples/usd-agency.html">
+  <meta property="og:image" content="https://asimcreative.github.io/html-invoice-template/docs/screenshot.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="HTML invoice template showing a PKR invoice on an A4 sheet with line items, tax and balance due">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "HTML Invoice Template",
+        "alternateName": "html-invoice-template",
+        "url": "https://asimcreative.github.io/html-invoice-template/",
+        "description": "Free, open-source printable invoice template in plain HTML and CSS for freelancers and agencies. Fills from JSON, calculates totals exactly and prints or saves as PDF on A4 or US Letter.",
+        "codeRepository": "https://github.com/asimcreative/html-invoice-template",
+        "programmingLanguage": [
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ],
+        "runtimePlatform": "Web browser",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (web browser)",
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/licenses/MIT",
+        "image": "https://asimcreative.github.io/html-invoice-template/docs/screenshot.png",
+        "author": {
+          "@type": "Person",
+          "name": "Muhammad Asim Saleem",
+          "url": "https://www.asimsaleem.dev",
+          "sameAs": [
+            "https://github.com/asimcreative",
+            "https://www.linkedin.com/in/asimcreative"
+          ]
+        }
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="../src/invoice.css">
   <!-- Variant: colored header band, serif headings, Letter paper, USD. -->
   <style>
@@ -62,6 +109,7 @@
     <span class="inv-toolbar__hint">To save a PDF, choose "Save as PDF" as the printer.</span>
   </div>
 
+  <div class="inv-layout">
   <p class="inv-status no-print" data-status role="status">
     Loading invoice&hellip; If this message stays, serve the folder over HTTP (run <code>npm start</code>)
     instead of opening the file directly: browsers block ES modules and <code>fetch()</code> on <code>file://</code>.
@@ -192,6 +240,15 @@
       </div>
     </footer>
   </main>
+
+    <!-- Demo-only panel: delete this aside in your own invoice. -->
+    <aside class="inv-about no-print" aria-labelledby="about-title">
+      <h2 id="about-title">About this example</h2>
+      <p>This is the US Letter variant of the free <a href="../">HTML Invoice Template</a> by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>: USD amounts formatted for <code>en-US</code>, a colored header band added with about 40 lines of CSS, and 26 line items that flow onto three printed pages with the table header repeated on each page.</p>
+      <p>Click <strong>Print / Save as PDF</strong> to see the page breaks. The data comes from <code>examples/usd-invoice.json</code>; the agency and client are made up.</p>
+      <p><a href="../">Open the PKR A4 demo</a> · <a href="https://github.com/asimcreative/html-invoice-template">Get the code on GitHub</a></p>
+    </aside>
+  </div>
 
   <script type="module">
     import { mount } from '../src/invoice.js';

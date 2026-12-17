@@ -3,8 +3,100 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Invoice</title>
-  <meta name="description" content="Printable A4 / Letter invoice template filled from invoice.json.">
+  <title>Free HTML Invoice Template: Printable A4, Letter and PDF</title>
+  <meta name="description" content="Free printable invoice template in HTML and CSS for freelancers and agencies. Fill it from JSON, get exact totals and save as PDF on A4 or Letter.">
+  <link rel="canonical" href="https://asimcreative.github.io/html-invoice-template/">
+  <meta name="author" content="Muhammad Asim Saleem">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HTML Invoice Template">
+  <meta property="og:title" content="Free HTML Invoice Template: Printable A4, Letter and PDF">
+  <meta property="og:description" content="Printable invoice template in plain HTML and CSS. Fill it from JSON, get exact totals in any currency and save it as a PDF on A4 or US Letter.">
+  <meta property="og:url" content="https://asimcreative.github.io/html-invoice-template/">
+  <meta property="og:image" content="https://asimcreative.github.io/html-invoice-template/docs/screenshot.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="HTML invoice template showing a PKR invoice on an A4 sheet with line items, tax and balance due">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "HTML Invoice Template",
+        "alternateName": "html-invoice-template",
+        "url": "https://asimcreative.github.io/html-invoice-template/",
+        "description": "Free, open-source printable invoice template in plain HTML and CSS for freelancers and agencies. Fills from JSON, calculates totals exactly and prints or saves as PDF on A4 or US Letter.",
+        "codeRepository": "https://github.com/asimcreative/html-invoice-template",
+        "programmingLanguage": [
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ],
+        "runtimePlatform": "Web browser",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (web browser)",
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/licenses/MIT",
+        "image": "https://asimcreative.github.io/html-invoice-template/docs/screenshot.png",
+        "author": {
+          "@type": "Person",
+          "name": "Muhammad Asim Saleem",
+          "url": "https://www.asimsaleem.dev",
+          "sameAs": [
+            "https://github.com/asimcreative",
+            "https://www.linkedin.com/in/asimcreative"
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this HTML invoice template free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It is open source under the MIT licence, so you can use it for your own invoices and for client projects at no cost."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I save the invoice as a PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Click Print / Save as PDF, or press Ctrl+P (Cmd+P on a Mac), and choose Save as PDF as the printer. Turn off headers and footers and keep the scale at 100%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use it for A4 and US Letter paper?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Pick A4 or Letter in the toolbar or set paper in the JSON file. The sheet on screen and the printed page size both change."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which currencies does it support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Any ISO 4217 currency through Intl.NumberFormat, for example PKR with en-PK or USD with en-US. Amounts are calculated in integer minor units, so totals have no floating point errors."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I fill in my own invoice details?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Copy invoice.json, edit your details, client and line items, and point mount({ dataUrl }) at your file. Serve the folder over HTTP, for example with npm start."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="src/invoice.css">
   <!--
     Brand it here, for example:
@@ -25,6 +117,7 @@
     <span class="inv-toolbar__hint">To save a PDF, choose "Save as PDF" as the printer.</span>
   </div>
 
+  <div class="inv-layout">
   <p class="inv-status no-print" data-status role="status">
     Loading invoice&hellip; If this message stays, serve the folder over HTTP (run <code>npm start</code>)
     instead of opening the file directly: browsers block ES modules and <code>fetch()</code> on <code>file://</code>.
@@ -155,6 +248,37 @@
       </div>
     </footer>
   </main>
+
+    <!-- Demo-only panel: delete this aside (and the .inv-layout wrapper if you like) in your own invoice. -->
+    <aside class="inv-about no-print" aria-labelledby="about-title">
+      <h2 id="about-title">About this invoice template</h2>
+      <p>HTML Invoice Template is a free, open-source printable invoice in plain HTML and CSS for freelancers and agencies, by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. A small script fills it from a JSON file and calculates line totals, discount, tax, amount paid and balance due exactly, using integer minor units. Print it or save it as a PDF from any modern browser.</p>
+      <p>See also the <a href="examples/usd-agency.html">USD agency invoice on US Letter</a> (three pages) and <a href="https://github.com/asimcreative/html-invoice-template">get the code on GitHub</a>. The business and client on this demo are made up.</p>
+      <h2>FAQ</h2>
+      <div class="inv-about__faq">
+        <div>
+          <h3>Is this HTML invoice template free?</h3>
+          <p>Yes. It is open source under the MIT licence, so you can use it for your own invoices and for client projects at no cost.</p>
+        </div>
+        <div>
+          <h3>How do I save the invoice as a PDF?</h3>
+          <p>Click Print / Save as PDF, or press Ctrl+P (Cmd+P on a Mac), and choose Save as PDF as the printer. Turn off headers and footers and keep the scale at 100%.</p>
+        </div>
+        <div>
+          <h3>Can I use it for A4 and US Letter paper?</h3>
+          <p>Yes. Pick A4 or Letter in the toolbar or set <code>paper</code> in the JSON file. The sheet on screen and the printed page size both change.</p>
+        </div>
+        <div>
+          <h3>Which currencies does it support?</h3>
+          <p>Any ISO 4217 currency through <code>Intl.NumberFormat</code>, for example PKR with en-PK or USD with en-US. Amounts are calculated in integer minor units, so totals have no floating point errors.</p>
+        </div>
+        <div>
+          <h3>How do I fill in my own invoice details?</h3>
+          <p>Copy <code>invoice.json</code>, edit your details, client and line items, and point <code>mount({ dataUrl })</code> at your file. Serve the folder over HTTP, for example with <code>npm start</code>.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
 
   <script type="module">
     import { mount } from './src/invoice.js';
