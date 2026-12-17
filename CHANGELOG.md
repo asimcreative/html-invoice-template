@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-12-17
+
+### Fixed
+
+- On phones (640px wide or less) the line items table no longer runs off the right edge of the sheet. Each item now shows its description on the full width with Qty, Unit price and Amount labelled below it. The labels come from the column headings, copied by `src/invoice.js` into a `data-label` attribute on each cell. Printing and saving as PDF are unchanged.
+
+### Added
+
+- `favicon.svg` (a document mark in the demo's accent colour), linked from both demo pages, so browsers no longer request a missing `/favicon.ico`.
+
 ## [1.0.1] - 2026-12-17
 
 ### Fixed

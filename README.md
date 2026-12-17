@@ -12,6 +12,7 @@ HTML Invoice Template is a free, open-source printable invoice in **plain HTML a
 
 - **A4 and US Letter**, switchable from the toolbar or the JSON.
 - **Print-ready:** proper page margins, the item table header repeats on every page, rows never split across pages, and the toolbar is hidden when printing.
+- **Readable on phones:** on narrow screens each line item stacks, with Qty, Unit price and Amount labelled from the column headings. The printed invoice keeps the full table.
 - **Exact money maths:** every amount is converted to integer minor units (paisa, cents) and calculated with `BigInt`, so `0.1 + 0.2` is `0.30` and `1.005` rounds to `1.01`.
 - **Any currency and locale** through `Intl.NumberFormat`: `Rs 461,067.71` (PKR, `en-PK`), `$16,618.70` (USD, `en-US`).
 - **Easy to brand:** CSS custom properties for colors, font and spacing.
@@ -32,6 +33,7 @@ Then open <http://127.0.0.1:8080/> for the PKR demo and <http://127.0.0.1:8080/e
 ```
 index.html               Demo invoice (PKR, en-PK, A4) - your starting point
 invoice.json             Data for the demo
+favicon.svg              Tab icon for the demo pages
 examples/
   usd-agency.html        Variant: colored header band, Letter paper
   usd-invoice.json       USD, en-US, 26 line items that span three pages

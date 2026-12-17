@@ -116,6 +116,17 @@ export function renderInvoice(root, data) {
         return row;
       }),
     );
+    // Copy each column heading to its cells (data-label), so the phone layout,
+    // which stacks the cells of a row, can label the numbers.
+    const headings = tbody.closest('table')?.tHead?.rows[0]?.cells;
+    if (headings) {
+      for (const row of tbody.rows) {
+        for (const cell of row.cells) {
+          const heading = headings[cell.cellIndex];
+          if (heading) cell.dataset.label = heading.textContent.trim();
+        }
+      }
+    }
   }
 
   // Taxes
