@@ -492,6 +492,61 @@ body {
   .inv-items .is-index {
     display: none;
   }
+
+  /* Phones: each line item becomes a block. The description takes the full
+     width, and Qty, Unit price and Amount sit below it in three columns,
+     labelled from the column headings (data-label, set by invoice.js). */
+  .inv-items,
+  .inv-items tbody {
+    display: block;
+  }
+  .inv-items {
+    border-top: 2px solid var(--inv-accent);
+  }
+  .inv-items thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .inv-items tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px 12px;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--inv-border);
+  }
+  .inv-items tbody tr:nth-child(even) {
+    background: var(--inv-surface);
+  }
+  .inv-items td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  .inv-items tbody tr:nth-child(even) td {
+    background: none;
+  }
+  .inv-items td:not(.is-num) {
+    grid-column: 1 / -1;
+  }
+  .inv-items td.is-num {
+    text-align: left;
+  }
+  .inv-items td.is-num:last-child {
+    text-align: right;
+  }
+  .inv-items td.is-num::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--inv-muted);
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
 }
 
 /* ---------- Print ---------- */
