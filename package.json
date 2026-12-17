@@ -1,6 +1,6 @@
 {
   "name": "html-invoice-template",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Clean, printable A4 and Letter invoice template in plain HTML and CSS, filled from JSON with exact money maths (integer minor units) and Intl currency formatting.",
   "private": true,
   "type": "module",

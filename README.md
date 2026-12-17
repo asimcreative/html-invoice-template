@@ -41,6 +41,7 @@ src/
   totals.js              Money maths and formatting (pure ES module)
 test/
   totals.test.js         node:test unit tests for totals.js
+  invoice.test.js        node:test unit tests for the print title
 scripts/
   serve.mjs              Local preview server
 ```
@@ -157,7 +158,7 @@ Or set `"brand": { "accent": "#b45309" }` in the JSON. Pick an accent dark enoug
    - **Headers and footers:** off, so the browser does not add the URL and date.
    - **Background graphics:** on. The template asks for exact colors with `print-color-adjust: exact`, but some browsers still respect this checkbox.
    - **Scale:** 100%.
-5. Save. The suggested file name comes from the page title, for example `Invoice INV-2026-0042 - Saffron Pixel Studio.pdf`.
+5. Save. The suggested file name comes from the invoice, for example `Invoice INV-2026-0042 - Saffron Pixel Studio.pdf`: while the print dialog is open, the script sets the document title to the invoice title, number and business name (on `beforeprint`) and puts the page's own `<title>` back afterwards (on `afterprint`), so search engines and link previews always see the page's real title.
 
 Long invoices flow onto more pages automatically. The table header repeats on each page, and the totals block moves to the next page instead of being split.
 

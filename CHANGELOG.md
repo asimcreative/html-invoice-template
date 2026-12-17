@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-17
+
+### Fixed
+
+- The page keeps its own `<title>` on screen, so search engines and link previews see it. The invoice title (for example `Invoice INV-2026-0042 - Saffron Pixel Studio`), used as the suggested PDF file name, is now set only while printing (`beforeprint`) and the original title is restored on `afterprint`.
+
+### Added
+
+- `invoiceFileTitle(data)` export in `src/invoice.js` and `node:test` tests for it.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added

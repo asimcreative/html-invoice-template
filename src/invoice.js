@@ -21,6 +21,9 @@ const PAGE_RULES = {
   letter: '@page { size: letter; margin: 0.55in 0.6in 0.65in; }',
 };
 
+let printTitle = '';
+let titleBeforePrint = null;
+
 function get(object, path) {
   return path.split('.').reduce((value, key) => (value == null ? undefined : value[key]), object);
 }
@@ -166,13 +169,40 @@ export function renderInvoice(root, data) {
     document.documentElement.style.setProperty('--inv-accent', accent);
   }
 
-  // Browsers use the document title as the default PDF file name.
-  const number = get(data, 'invoice.number');
-  const from = get(data, 'from.name');
-  document.title = [get(data, 'invoice.title') || 'Invoice', number, from && `- ${from}`].filter(Boolean).join(' ');
+  // Used as the document title only while printing (see usePrintTitle).
+  printTitle = invoiceFileTitle(data);
   document.documentElement.lang = locale;
 
   return result;
+}
+
+/**
+ * The title used while printing, e.g. "Invoice INV-2026-0042 - Saffron Pixel Studio".
+ * Browsers suggest the document title as the file name when saving a PDF.
+ * @param {object} data invoice JSON
+ * @returns {string}
+ */
+export function invoiceFileTitle(data) {
+  const number = get(data, 'invoice.number');
+  const from = get(data, 'from.name');
+  return [get(data, 'invoice.title') || 'Invoice', number, from && `- ${from}`].filter(Boolean).join(' ');
+}
+
+/**
+ * Keeps the page's own <title> (used by search engines and link previews) on screen,
+ * and swaps in the invoice title only between `beforeprint` and `afterprint`.
+ */
+function usePrintTitle() {
+  window.addEventListener('beforeprint', () => {
+    if (!printTitle || titleBeforePrint !== null) return;
+    titleBeforePrint = document.title;
+    document.title = printTitle;
+  });
+  window.addEventListener('afterprint', () => {
+    if (titleBeforePrint === null) return;
+    document.title = titleBeforePrint;
+    titleBeforePrint = null;
+  });
 }
 
 /**
@@ -216,6 +246,8 @@ export async function mount({ dataUrl, root = document.querySelector('[data-invo
     }
     throw error;
   }
+
+  usePrintTitle();
 
   const select = document.querySelector('[data-paper-select]');
   if (select) select.addEventListener('change', () => setPaper(select.value));
