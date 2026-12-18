@@ -204,6 +204,9 @@ describe('computeInvoice', () => {
     assert.throws(() => computeInvoice({ ...base, discount: { type: 'coupon', value: 5 } }), TypeError);
     assert.throws(() => computeInvoice({ ...base, taxes: [{ rate: -1 }] }), RangeError);
     assert.throws(() => computeInvoice({ ...base, taxes: [{ label: 'No rate' }] }), TypeError);
+    assert.throws(() => computeInvoice({ ...base, paid: '-100' }), /Amount paid cannot be negative/);
+    // A negative amount that rounds to zero is not an error.
+    assert.equal(computeInvoice({ ...base, paid: '-0.001' }).paidMinor, 0);
   });
 
   test('does not mutate the input', () => {

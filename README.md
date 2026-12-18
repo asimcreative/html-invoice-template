@@ -97,7 +97,7 @@ scripts/
   "discount": { "label": "Returning client discount", "type": "percent", "value": 5 },
   // or: { "type": "amount", "value": "500.00" }
   "taxes": [{ "label": "Sales tax on services", "rate": 13 }],
-  "paid": "200000",               // optional amount already received
+  "paid": "200000",               // optional amount already received (0 or more)
   "payment": { "title": "Payment details", "lines": ["Bank: ...", "IBAN: ..."] },
   "notes": "Thank you for your business.",
   "terms": "Payment due within 14 days.",
