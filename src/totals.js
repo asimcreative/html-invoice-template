@@ -164,7 +164,7 @@ function assertPercent(rate, what, { max = Infinity } = {}) {
  *        Applied to the subtotal, before tax. Capped at the subtotal.
  * @param {Array<{label?: string, rate: number|string}>} [data.taxes]
  *        Each tax is a percentage of (subtotal - discount). Taxes are not compounded.
- * @param {number|string} [data.paid] amount already received
+ * @param {number|string} [data.paid] amount already received, zero or more
  * @returns {{
  *   currency: string, fractionDigits: number,
  *   items: Array<object & {lineTotalMinor: number}>,
@@ -219,6 +219,7 @@ export function computeInvoice(data) {
 
   const totalMinor = taxableMinor + taxTotalMinor;
   const paidMinor = data.paid === undefined || data.paid === null ? 0 : toMinor(data.paid, fractionDigits);
+  if (paidMinor < 0) throw new RangeError('Amount paid cannot be negative');
   const balanceDueMinor = totalMinor - paidMinor;
 
   for (const amount of [subtotalMinor, totalMinor, balanceDueMinor]) toSafeNumber(amount);
