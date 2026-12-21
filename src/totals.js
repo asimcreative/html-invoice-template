@@ -153,6 +153,16 @@ function assertPercent(rate, what, { max = Infinity } = {}) {
   }
 }
 
+/** Runs a calculation and puts the JSON path of the bad value in front of any error. */
+function at(path, calculate) {
+  try {
+    return calculate();
+  } catch (error) {
+    if (error instanceof TypeError || error instanceof RangeError) error.message = `${path}: ${error.message}`;
+    throw error;
+  }
+}
+
 /**
  * Computes every amount on an invoice.
  *
@@ -188,7 +198,10 @@ export function computeInvoice(data) {
     if (!item || item.unitPrice === undefined) {
       throw new TypeError(`items[${index}] needs a unitPrice`);
     }
-    return { ...item, lineTotalMinor: lineTotalMinor(item.quantity ?? 1, item.unitPrice, fractionDigits) };
+    const quantity = item.quantity ?? 1;
+    at(`items[${index}].quantity`, () => parseDecimal(quantity));
+    at(`items[${index}].unitPrice`, () => parseDecimal(item.unitPrice));
+    return { ...item, lineTotalMinor: at(`items[${index}]`, () => lineTotalMinor(quantity, item.unitPrice, fractionDigits)) };
   });
 
   const subtotalMinor = items.reduce((sum, item) => sum + item.lineTotalMinor, 0);
@@ -196,6 +209,7 @@ export function computeInvoice(data) {
   let discountMinor = 0;
   if (data.discount) {
     const { type, value } = data.discount;
+    if (type === 'percent' || type === 'amount') at('discount.value', () => parseDecimal(value));
     if (type === 'percent') {
       assertPercent(value, 'Discount percentage', { max: 100 });
       discountMinor = percentOf(subtotalMinor, value);
@@ -212,6 +226,7 @@ export function computeInvoice(data) {
 
   const taxes = (data.taxes ?? []).map((tax, index) => {
     if (!tax || tax.rate === undefined) throw new TypeError(`taxes[${index}] needs a rate`);
+    at(`taxes[${index}].rate`, () => parseDecimal(tax.rate));
     assertPercent(tax.rate, `taxes[${index}].rate`);
     return { label: tax.label ?? 'Tax', rate: tax.rate, amountMinor: percentOf(taxableMinor, tax.rate) };
   });
