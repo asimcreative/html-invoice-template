@@ -209,6 +209,17 @@ describe('computeInvoice', () => {
     assert.equal(computeInvoice({ ...base, paid: '-0.001' }).paidMinor, 0);
   });
 
+  test('errors name the value that is wrong', () => {
+    const items = [{ unitPrice: '10' }, { unitPrice: '1,500' }];
+    assert.throws(() => computeInvoice({ currency: 'USD', items }), /^TypeError: items\[1\]\.unitPrice: Invalid decimal value: "1,500"/);
+    assert.throws(() => computeInvoice({ currency: 'USD', items: [{ quantity: '2 hours', unitPrice: 5 }] }), /^TypeError: items\[0\]\.quantity: Invalid decimal value: "2 hours"/);
+    assert.throws(() => computeInvoice({ currency: 'USD', items: [{ unitPrice: '1e20' }] }), /^RangeError: items\[0\]: Amount is too large/);
+    assert.throws(() => computeInvoice({ ...base, discount: { type: 'percent', value: '5%' } }), /^TypeError: discount\.value: Invalid decimal value: "5%"/);
+    assert.throws(() => computeInvoice({ ...base, discount: { type: 'amount' } }), /^TypeError: discount\.value: Expected a number/);
+    assert.throws(() => computeInvoice({ ...base, taxes: [{ rate: 5 }, { rate: '13%' }] }), /^TypeError: taxes\[1\]\.rate: Invalid decimal value: "13%"/);
+    assert.throws(() => computeInvoice({ ...base, paid: 'Rs 500' }), /^TypeError: paid: Invalid decimal value: "Rs 500"/);
+  });
+
   test('does not mutate the input', () => {
     const input = structuredClone(base);
     computeInvoice(input);

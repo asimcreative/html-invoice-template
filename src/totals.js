@@ -218,7 +218,7 @@ export function computeInvoice(data) {
   const taxTotalMinor = taxes.reduce((sum, tax) => sum + tax.amountMinor, 0);
 
   const totalMinor = taxableMinor + taxTotalMinor;
-  const paidMinor = data.paid === undefined || data.paid === null ? 0 : toMinor(data.paid, fractionDigits);
+  const paidMinor = data.paid === undefined || data.paid === null ? 0 : at('paid', () => toMinor(data.paid, fractionDigits));
   if (paidMinor < 0) throw new RangeError('Amount paid cannot be negative');
   const balanceDueMinor = totalMinor - paidMinor;
 
