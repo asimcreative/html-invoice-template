@@ -8,6 +8,7 @@ All notable changes to this project are documented in this file. The format foll
 
 - A negative `paid` amount is now rejected with "Amount paid cannot be negative", like negative discounts and tax rates. Before, it was accepted and silently increased the balance due.
 - A number that cannot be read is now reported with its place in the JSON, for example `items[1].unitPrice: Invalid decimal value: "1,500"`. Before, the page only showed `Invalid decimal value: "1,500"`, which was hard to find in a long invoice.
+- A date that does not exist, such as `2026-02-31`, was printed as another day (3 March). It is now shown as typed, so the mistake is visible.
 
 ## [1.0.2] - 2026-12-17
 

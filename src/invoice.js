@@ -32,12 +32,15 @@ function isEmpty(value) {
   return value === undefined || value === null || value === '' || (Array.isArray(value) && value.length === 0);
 }
 
-function formatDate(value, locale) {
+/** Formats YYYY-MM-DD for the locale. Any other text, and a day that does not exist, is returned as typed. */
+export function formatDate(value, locale) {
   if (isEmpty(value)) return '';
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value));
   if (!match) return String(value);
   // Treat YYYY-MM-DD as a calendar date, not a moment in the viewer's time zone.
   const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+  // Date.UTC turns 2026-02-31 into 3 March; show the typo instead of a wrong date.
+  if (date.toISOString().slice(0, 10) !== match[0]) return match[0];
   return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' }).format(date);
 }
 
