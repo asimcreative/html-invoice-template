@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- A number with a huge exponent, such as `1e999999999` in an amount, quantity or rate, froze the page for over a minute before failing with "Maximum BigInt size exceeded". Exponents beyond ±1000 are now rejected at once with a message that names the field, for example `items[0].unitPrice: Invalid decimal value: "1e999999999" (exponent must be between -1000 and 1000)`.
+
 ## [1.0.3] - 2026-12-21
 
 ### Fixed
