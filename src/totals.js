@@ -12,6 +12,7 @@
  */
 
 const TEN = 10n;
+const MAX_EXPONENT = 1000;
 
 /**
  * Parses a decimal number without going through floating point.
@@ -37,6 +38,10 @@ export function parseDecimal(value) {
     throw new TypeError(`Invalid decimal value: "${value}" (use digits and an optional "." only)`);
   }
   const [, sign, intPart, fracPart = '', exponent] = match;
+  // 10n ** 999999999n would block the page for over a minute. No real amount needs more than this.
+  if (exponent && Math.abs(Number.parseInt(exponent, 10)) > MAX_EXPONENT) {
+    throw new RangeError(`Invalid decimal value: "${value}" (exponent must be between -${MAX_EXPONENT} and ${MAX_EXPONENT})`);
+  }
   let digits = BigInt((intPart + fracPart).replace(/^0+(?=\d)/, '') || '0');
   let scale = fracPart.length - (exponent ? Number.parseInt(exponent, 10) : 0);
   if (scale < 0) {

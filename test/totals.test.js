@@ -43,6 +43,16 @@ describe('parseDecimal', () => {
     assert.throws(() => parseDecimal(Infinity), TypeError);
     assert.throws(() => parseDecimal(null), TypeError);
   });
+
+  test('rejects an exponent so large that computing it would freeze the page', () => {
+    const started = Date.now();
+    for (const text of ['1e999999999', '1e-999999999', '5E+1001', '1e99999999999999999999']) {
+      assert.throws(() => parseDecimal(text), /^RangeError: Invalid decimal value: ".*" \(exponent must be between -1000 and 1000\)$/, text);
+    }
+    assert.throws(() => computeInvoice({ currency: 'USD', items: [{ unitPrice: '1e999999999' }] }), /^RangeError: items\[0\]\.unitPrice: Invalid decimal value/);
+    assert.ok(Date.now() - started < 2000, 'fails straight away');
+    assert.deepEqual(parseDecimal('1e1000'), { digits: 10n ** 1000n, scale: 0 });
+  });
 });
 
 describe('rounding', () => {
