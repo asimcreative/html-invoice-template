@@ -31,6 +31,11 @@ const server = createServer(async (request, response) => {
   try {
     const url = new URL(request.url, `http://${request.headers.host || 'localhost'}`);
     let pathname = decodeURIComponent(url.pathname);
+    // Hidden files and folders such as .git or .env are never served.
+    if (pathname.split(/[\\/]/).some((part) => part.startsWith('.'))) {
+      response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found');
+      return;
+    }
     if (pathname.endsWith('/')) pathname += 'index.html';
 
     const file = normalize(join(root, pathname));

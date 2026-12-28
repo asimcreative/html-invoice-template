@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file. The format foll
 
 ## Unreleased
 
+### Security
+
+- The local preview server (`npm start`, `scripts/serve.mjs`) served hidden files such as `/.git/config` and `/.git/HEAD`, also when the dot was hidden behind an encoded backslash (`/%5C.git%5Cconfig`). Any path with a segment that starts with a dot now gets 404. The server already listened on 127.0.0.1 only, so this was reachable from the same machine, not the network.
+
 ### Fixed
 
 - A number with a huge exponent, such as `1e999999999` in an amount, quantity or rate, froze the page for over a minute before failing with "Maximum BigInt size exceeded". Exponents beyond ±1000 are now rejected at once with a message that names the field, for example `items[0].unitPrice: Invalid decimal value: "1e999999999" (exponent must be between -1000 and 1000)`.
